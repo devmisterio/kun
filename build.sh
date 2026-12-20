@@ -9,7 +9,10 @@ cp Info.plist "$APP/Contents/"
 cp Kun.icns "$APP/Contents/Resources/"
 swiftc -O -target arm64-apple-macos14.0 -import-objc-header Sources/IOAVService.h \
   Sources/*.swift -o "$APP/Contents/MacOS/Kun"
-codesign --force --sign - "$APP"
+# Sabit sertifika, macOS'un verdiği izni yeni sürümlerde de korur. Sertifika yoksa geçici imza atılır.
+IDENTITY="Kun Signing"
+security find-identity -p codesigning | grep -q "\"$IDENTITY\"" || IDENTITY=-
+codesign --force --timestamp=none --sign "$IDENTITY" "$APP"
 echo "Hazır: $PWD/$APP"
 
 if [[ "${1:-}" == zip ]]; then

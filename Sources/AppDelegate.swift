@@ -19,14 +19,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem.button?.title = "𐰚𐰇𐰤"  // kün, Eski Türkçe: güneş, gün
         statusItem.button?.font = .systemFont(ofSize: 15)
-        statusItem.button?.toolTip = "Kün: monitör parlaklığı"
-        statusItem.button?.setAccessibilityLabel("Kün, monitör parlaklığı")
+        statusItem.button?.toolTip = text("Kün: monitör parlaklığı", "Kün: monitor brightness")
+        statusItem.button?.setAccessibilityLabel(text("Kün, monitör parlaklığı", "Kün, monitor brightness"))
 
         menu.delegate = self
         menu.addItem(.sectionHeader(title: "Kün  𐰚𐰇𐰤"))
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Ayarlar…", action: #selector(openSettings), keyEquivalent: ",").target = self
-        menu.addItem(withTitle: "Çık", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: text("Ayarlar…", "Settings…"), action: #selector(openSettings), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: text("Çık", "Quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem.menu = menu
 
         menuNeedsUpdate(menu)

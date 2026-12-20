@@ -8,13 +8,14 @@ Bağlı bütün ekranların parlaklığını ayarlayan küçük bir macOS menü 
 
 *Kün*, Eski Türkçede "güneş, gün" demektir.
 
-<img src="docs/menu.png" width="280" alt="Bağlı monitör için parlaklık kaydırıcısı gösteren Kün menüsü">
+<img src="docs/menu.tr.png" width="280" alt="Bağlı monitör için parlaklık kaydırıcısı gösteren Kün menüsü">
 
 - Her ekran için ayrı kaydırıcı; sıralama masaüstündeki yerleşime göre soldan sağa.
 - Ekranın üstüne karartma koymaz, monitörün gerçek parlaklık ayarını değiştirir (DDC/CI).
 - Klavyendeki parlaklık tuşları da çalışır. Farenin bulunduğu harici monitörü 16 basamakta ayarlar.
 - Menüyü her açtığında değeri monitörden yeniden okur.
 - Ağ erişimi ve dış bağımlılık yok.
+- Mac'in birinci dili Türkçeyse Türkçe, değilse İngilizce açılır.
 
 ## Gerekenler
 
@@ -39,7 +40,7 @@ macOS, bir uygulamanın parlaklık tuşlarını görmesine senin iznin olmadan i
 
 Giriş İzleme izni teknik olarak bastığın bütün tuşları görmeye yeter. Kün macOS'tan yalnız medya tuşlarını ister, yalnız iki parlaklık tuşuna tepki verir ve hiçbir şey kaydetmez. Kodu [BrightnessKeys.swift](Sources/BrightnessKeys.swift) dosyasında.
 
-Kün, Apple geliştirici sertifikasıyla imzalı değil. Bu yüzden her güncellemeden sonra izni büyük ihtimalle yeniden vermen gerekir. Kün listede olduğu hâlde tuşlar çalışmıyorsa onu **−** ile sil ve yeniden ekle.
+1.4 sürümünden beri her sürüm aynı sertifikayla imzalanıyor, bu yüzden güncellemede iznin korunması beklenir. 1.3'ten güncelliyorsan ya da Kün'ü kendin derliyorsan izni yeniden vermen gerekir. Kün listede olduğu hâlde tuşlar çalışmıyorsa onu **−** ile sil ve yeniden ekle.
 
 Tuşa basınca ne görüneceğini de aynı pencereden seçersin: köşede ince çubuk (varsayılan), altta klasik kare ya da yalnız menü çubuğunda yüzde.
 

@@ -5,7 +5,7 @@ final class SettingsWindow: NSWindow, NSWindowDelegate {
     private let onStyleChange: () -> Void
     private let onPermission: () -> Void
     private let statusLabel = NSTextField(wrappingLabelWithString: "")
-    private let permissionButton = NSButton(title: "İzin ver…", target: nil, action: nil)
+    private let permissionButton = NSButton(title: text("İzin ver…", "Allow…"), target: nil, action: nil)
     private var styleButtons: [NSButton] = []
     private var permissionTimer: Timer?
 
@@ -13,7 +13,7 @@ final class SettingsWindow: NSWindow, NSWindowDelegate {
         self.onStyleChange = onStyleChange
         self.onPermission = onPermission
         super.init(contentRect: NSRect(x: 0, y: 0, width: 380, height: 300), styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        title = "Kün Ayarları"
+        title = text("Kün Ayarları", "Kün Settings")
         isReleasedWhenClosed = false
         delegate = self
 
@@ -27,7 +27,7 @@ final class SettingsWindow: NSWindow, NSWindowDelegate {
         statusLabel.textColor = .secondaryLabelColor
         statusLabel.preferredMaxLayoutWidth = 332
 
-        let stack = NSStackView(views: [heading("Parlaklık göstergesi")] + styleButtons + [heading("Parlaklık tuşları"), statusLabel, permissionButton])
+        let stack = NSStackView(views: [heading(text("Parlaklık göstergesi", "Brightness indicator"))] + styleButtons + [heading(text("Parlaklık tuşları", "Brightness keys")), statusLabel, permissionButton])
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.spacing = 8
@@ -74,8 +74,10 @@ final class SettingsWindow: NSWindow, NSWindowDelegate {
     private func showPermission() {
         let allowed = BrightnessKeys.isAllowed
         statusLabel.stringValue = allowed
-            ? "Açık. Tuşlar, farenin bulunduğu harici monitörü ayarlar."
-            : "Kapalı. Kün'ün tuşları görebilmesi için macOS Giriş İzleme izni ister. Kün yalnız parlaklık tuşlarına bakar, hiçbir şey kaydetmez."
+            ? text("Açık. Tuşlar, farenin bulunduğu harici monitörü ayarlar.",
+                   "On. The keys set the external monitor your pointer is on.")
+            : text("Kapalı. Kün'ün tuşları görebilmesi için macOS Giriş İzleme izni ister. Kün yalnız parlaklık tuşlarına bakar, hiçbir şey kaydetmez.",
+                   "Off. macOS asks for the Input Monitoring permission before Kün can see the keys. Kün looks only at the brightness keys and stores nothing.")
         permissionButton.isHidden = allowed
         if let stack = contentView { setContentSize(stack.fittingSize) }
         if allowed {

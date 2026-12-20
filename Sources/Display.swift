@@ -20,7 +20,7 @@ struct Display: Equatable {
             .sorted { CGDisplayBounds($0).minX < CGDisplayBounds($1).minX }
             .map { id in
                 Display(id: id,
-                        name: names[id] ?? (CGDisplayIsBuiltin(id) != 0 ? "MacBook ekranı" : "Harici monitör"),
+                        name: names[id] ?? (CGDisplayIsBuiltin(id) != 0 ? text("MacBook ekranı", "MacBook display") : text("Harici monitör", "External monitor")),
                         edid: EDID(vendor: CGDisplayVendorNumber(id), model: CGDisplayModelNumber(id), serial: CGDisplaySerialNumber(id)))
             }
     }

@@ -5,9 +5,9 @@ enum IndicatorStyle: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .bar: "Köşede ince çubuk"
-        case .square: "Altta klasik kare"
-        case .menuBar: "Yalnız menü çubuğunda"
+        case .bar: text("Köşede ince çubuk", "Thin bar in the corner")
+        case .square: text("Altta klasik kare", "Classic square at the bottom")
+        case .menuBar: text("Yalnız menü çubuğunda", "Only in the menu bar")
         }
     }
 
@@ -42,7 +42,7 @@ final class Indicator {
         let style = IndicatorStyle.selected
         if style == .menuBar {
             panel.orderOut(nil)
-            statusItem.button?.title = "☀︎ %\(percent)"
+            statusItem.button?.title = "☀︎ " + Language.percent(percent)
         } else {
             statusItem.button?.title = menuBarTitle
             let view = IndicatorView(style: style, percent: percent, name: name)
@@ -108,7 +108,7 @@ final class IndicatorView: NSView {
         if percent > 0 {
             fill(NSRect(x: track.minX, y: track.minY, width: max(6, track.width * CGFloat(percent) / 100), height: 6), radius: 3, .white)
         }
-        let label = NSAttributedString(string: "%\(percent)", attributes: [
+        let label = NSAttributedString(string: Language.percent(percent), attributes: [
             .font: NSFont.monospacedDigitSystemFont(ofSize: 14, weight: .semibold), .foregroundColor: NSColor.white])
         label.draw(at: NSPoint(x: 284 - label.size().width, y: 24 - label.size().height / 2))
     }

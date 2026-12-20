@@ -14,7 +14,8 @@ A tiny macOS menu bar app that sets the brightness of every connected display. N
 - Changes the monitor's real brightness setting (DDC/CI), not a dark overlay.
 - The brightness keys on your keyboard work too. They change the external monitor your pointer is on, in 16 steps.
 - Reads the current value each time you open the menu.
-- No network access, no dependencies. The app is in Turkish.
+- No network access, no dependencies.
+- In Turkish if your Mac's first language is Turkish, otherwise in English.
 
 ## Requirements
 
@@ -33,13 +34,13 @@ To start Kün at login, add it in **System Settings → General → Login Items*
 
 macOS does not let an app see the brightness keys without your permission. The menu works without it.
 
-1. Click 𐰚𐰇𐰤 in the menu bar and choose **Ayarlar…** (Settings).
-2. Click **İzin ver…** (Allow) and turn on Kün in **Input Monitoring**.
+1. Click 𐰚𐰇𐰤 in the menu bar and choose **Settings…**.
+2. Click **Allow…** and turn on Kün in **Input Monitoring**.
 3. If the keys still do nothing, quit Kün and open it again.
 
 Input Monitoring technically allows an app to see every key you press. Kün asks macOS only for media key events, reacts only to the two brightness keys and stores nothing. The code is in [BrightnessKeys.swift](Sources/BrightnessKeys.swift).
 
-Kün is not signed with an Apple developer certificate, so you will probably have to give this permission again after each update. If Kün is already in the list but the keys do not work, remove it with **−** and add it again.
+Since version 1.4 every release is signed with the same certificate, so macOS should keep this permission when you update. If you update from 1.3, or build Kün yourself, you have to give it again. If Kün is already in the list but the keys do not work, remove it with **−** and add it again.
 
 In the same window you can choose what appears when you press a key: a thin bar in the corner (default), a classic square at the bottom, or only a number in the menu bar.
 

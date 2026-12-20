@@ -2,6 +2,8 @@ import AppKit
 
 /// Bir ekranın menü satırı ve yazma sırası. Yalnız ana iş parçacığında kullanılır.
 final class MonitorRow {
+    private static let noAnswer = text("Monitör yanıt vermiyor", "The monitor is not responding")
+
     let display: Display
     let item = NSMenuItem()
 
@@ -33,7 +35,7 @@ final class MonitorRow {
         if let percent {
             view.show(.percent(percent))
         } else {
-            view.show(.message(control == nil ? "Bu bağlantıdan ayarlanamıyor" : "Monitör yanıt vermiyor"))
+            view.show(.message(control == nil ? text("Bu bağlantıdan ayarlanamıyor", "Can't be set on this connection") : Self.noAnswer))
         }
     }
 
@@ -63,7 +65,7 @@ final class MonitorRow {
             let written = control.write(percent: percent)
             DispatchQueue.main.async {
                 self.isWriting = false
-                if !written { self.view.show(.message("Monitör yanıt vermiyor")) }
+                if !written { self.view.show(.message(Self.noAnswer)) }
                 self.writeNext()
             }
         }
