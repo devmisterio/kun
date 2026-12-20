@@ -1,0 +1,19 @@
+#!/bin/zsh
+# build/Kün.app uygulamasını derler. `./build.sh zip` dağıtım zip'ini de hazırlar.
+set -euo pipefail
+cd "${0:A:h}"
+APP=build/Kün.app
+rm -rf "$APP"
+mkdir -p "$APP/Contents/MacOS"
+cp Info.plist "$APP/Contents/"
+swiftc -O -target arm64-apple-macos14.0 -import-objc-header Sources/IOAVService.h \
+  Sources/*.swift -o "$APP/Contents/MacOS/Kun"
+codesign --force --sign - "$APP"
+echo "Hazır: $PWD/$APP"
+
+if [[ "${1:-}" == zip ]]; then
+  ZIP="build/Kun-$(plutil -extract CFBundleShortVersionString raw Info.plist).zip"
+  rm -f "$ZIP"
+  ditto -c -k --keepParent "$APP" "$ZIP"
+  echo "Hazır: $PWD/$ZIP"
+fi
