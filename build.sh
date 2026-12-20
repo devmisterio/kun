@@ -4,8 +4,9 @@ set -euo pipefail
 cd "${0:A:h}"
 APP=build/Kün.app
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Info.plist "$APP/Contents/"
+cp Kun.icns "$APP/Contents/Resources/"
 swiftc -O -target arm64-apple-macos14.0 -import-objc-header Sources/IOAVService.h \
   Sources/*.swift -o "$APP/Contents/MacOS/Kun"
 codesign --force --sign - "$APP"
