@@ -8,6 +8,7 @@ final class MonitorRow {
     private let view: BrightnessView
     private let queue: DispatchQueue
     private var control: BrightnessControl?
+    private(set) var percent: Int?
     private var pendingPercent: Int?
     private var isWriting = false
     private var changedSinceOpen = false
@@ -28,6 +29,7 @@ final class MonitorRow {
     func update(control: BrightnessControl?, percent: Int?) {
         self.control = control
         guard !changedSinceOpen else { return }
+        self.percent = percent
         if let percent {
             view.show(.percent(percent))
         } else {
@@ -35,9 +37,20 @@ final class MonitorRow {
         }
     }
 
+    /// Parlaklık tuşuyla bir basamak değiştirir ve yeni değeri verir.
+    /// Ayarlanamayan ekranda ve parlaklığını zaten macOS'un ayarladığı ekranda `nil`.
+    func step(up: Bool) -> Int? {
+        guard control is DDCControl, let percent else { return nil }
+        let next = BrightnessKeys.nextLevel(from: percent, up: up)
+        view.show(.percent(next))
+        if next != percent { set(next) }
+        return next
+    }
+
     /// Kaydırırken ara değerleri atlar, en son değeri her zaman yazar.
     private func set(_ percent: Int) {
         changedSinceOpen = true
+        self.percent = percent
         pendingPercent = percent
         writeNext()
     }

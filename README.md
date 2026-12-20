@@ -12,8 +12,9 @@ A tiny macOS menu bar app that sets the brightness of every connected display. N
 
 - One slider per display, listed left to right as arranged on your desktop.
 - Changes the monitor's real brightness setting (DDC/CI), not a dark overlay.
+- The brightness keys on your keyboard work too. They change the external monitor your pointer is on, in 16 steps.
 - Reads the current value each time you open the menu.
-- No settings, no network access, no dependencies. The menu is in Turkish.
+- No network access, no dependencies. The app is in Turkish.
 
 ## Requirements
 
@@ -27,6 +28,22 @@ A tiny macOS menu bar app that sets the brightness of every connected display. N
 3. macOS blocks the first launch, because the app is not notarized by Apple. Open **System Settings → Privacy & Security**, scroll down to **Security** and click **Open Anyway**. The button is available for about an hour after the blocked launch. See [Apple's instructions](https://support.apple.com/en-us/102445).
 
 To start Kün at login, add it in **System Settings → General → Login Items**.
+
+## Brightness keys
+
+macOS does not let an app see the brightness keys without your permission. The menu works without it.
+
+1. Click 𐰚𐰇𐰤 in the menu bar and choose **Ayarlar…** (Settings).
+2. Click **İzin ver…** (Allow) and turn on Kün in **Input Monitoring**.
+3. If the keys still do nothing, quit Kün and open it again.
+
+Input Monitoring technically allows an app to see every key you press. Kün asks macOS only for media key events, reacts only to the two brightness keys and stores nothing. The code is in [BrightnessKeys.swift](Sources/BrightnessKeys.swift).
+
+Kün is not signed with an Apple developer certificate, so you will probably have to give this permission again after each update. If Kün is already in the list but the keys do not work, remove it with **−** and add it again.
+
+In the same window you can choose what appears when you press a key: a thin bar in the corner (default), a classic square at the bottom, or only a number in the menu bar.
+
+If your MacBook's lid is open, macOS may change the built-in display at the same time. This is not tested yet.
 
 ## Build from source
 
@@ -53,7 +70,7 @@ open build/Kün.app
 
 A display that cannot be controlled is still listed, with a short message instead of a slider.
 
-Tested so far on one setup: MacBook Pro (M4 Pro), macOS 26.7, ViewSonic VX3276 over HDMI. Reports for other setups are welcome in Issues.
+Tested so far on one setup: MacBook Pro (M4 Pro), macOS 26.7, ViewSonic VX3276 over HDMI, Logitech MX Keys. Reports for other setups are welcome in Issues.
 
 ## How it works
 

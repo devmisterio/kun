@@ -12,8 +12,9 @@ Bağlı bütün ekranların parlaklığını ayarlayan küçük bir macOS menü 
 
 - Her ekran için ayrı kaydırıcı; sıralama masaüstündeki yerleşime göre soldan sağa.
 - Ekranın üstüne karartma koymaz, monitörün gerçek parlaklık ayarını değiştirir (DDC/CI).
+- Klavyendeki parlaklık tuşları da çalışır. Farenin bulunduğu harici monitörü 16 basamakta ayarlar.
 - Menüyü her açtığında değeri monitörden yeniden okur.
-- Ayar ekranı, ağ erişimi ve dış bağımlılık yok.
+- Ağ erişimi ve dış bağımlılık yok.
 
 ## Gerekenler
 
@@ -27,6 +28,22 @@ Bağlı bütün ekranların parlaklığını ayarlayan küçük bir macOS menü 
 3. Uygulama Apple tarafından onaylanmadığı için macOS ilk açılışı engeller. **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünü aç, **Güvenlik** başlığına in ve **Yine de Aç** düğmesine tıkla. Düğme, engellenen açılıştan sonra yaklaşık bir saat görünür. Ayrıntı: [Apple'ın açıklaması](https://support.apple.com/tr-tr/102445).
 
 Kün'ün oturum açınca başlaması için **Sistem Ayarları → Genel → Giriş Öğeleri** bölümüne ekle.
+
+## Parlaklık tuşları
+
+macOS, bir uygulamanın parlaklık tuşlarını görmesine senin iznin olmadan izin vermez. Menü bu izin olmadan da çalışır.
+
+1. Menü çubuğunda 𐰚𐰇𐰤 simgesine tıkla, **Ayarlar…** seçeneğini aç.
+2. **İzin ver…** düğmesine tıkla ve **Giriş İzleme** listesinde Kün'ü aç.
+3. Tuşlar hâlâ çalışmıyorsa Kün'den çık ve yeniden aç.
+
+Giriş İzleme izni teknik olarak bastığın bütün tuşları görmeye yeter. Kün macOS'tan yalnız medya tuşlarını ister, yalnız iki parlaklık tuşuna tepki verir ve hiçbir şey kaydetmez. Kodu [BrightnessKeys.swift](Sources/BrightnessKeys.swift) dosyasında.
+
+Kün, Apple geliştirici sertifikasıyla imzalı değil. Bu yüzden her güncellemeden sonra izni büyük ihtimalle yeniden vermen gerekir. Kün listede olduğu hâlde tuşlar çalışmıyorsa onu **−** ile sil ve yeniden ekle.
+
+Tuşa basınca ne görüneceğini de aynı pencereden seçersin: köşede ince çubuk (varsayılan), altta klasik kare ya da yalnız menü çubuğunda yüzde.
+
+MacBook'un kapağı açıksa macOS aynı anda MacBook ekranını da değiştirebilir. Bu henüz denenmedi.
 
 ## Kaynaktan derleme
 
@@ -53,7 +70,7 @@ open build/Kün.app
 
 Ayarlanamayan ekran da listede görünür; kaydırıcı yerine kısa bir açıklama yazar.
 
-Şimdiye kadar tek bir düzenekte denendi: MacBook Pro (M4 Pro), macOS 26.7, HDMI ile bağlı ViewSonic VX3276. Başka düzeneklerdeki sonucunu Issues bölümüne yazabilirsin.
+Şimdiye kadar tek bir düzenekte denendi: MacBook Pro (M4 Pro), macOS 26.7, HDMI ile bağlı ViewSonic VX3276, Logitech MX Keys. Başka düzeneklerdeki sonucunu Issues bölümüne yazabilirsin.
 
 ## Nasıl çalışır?
 

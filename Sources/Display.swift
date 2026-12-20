@@ -14,9 +14,7 @@ struct Display: Equatable {
 
         var names: [CGDirectDisplayID: String] = [:]
         for screen in NSScreen.screens {
-            if let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID {
-                names[id] = screen.localizedName
-            }
+            if let id = screen.displayID { names[id] = screen.localizedName }
         }
         return ids.prefix(Int(count))
             .sorted { CGDisplayBounds($0).minX < CGDisplayBounds($1).minX }
