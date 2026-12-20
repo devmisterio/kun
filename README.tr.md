@@ -1,4 +1,6 @@
-# Kün 𐰚𐰇𐰤
+<p align="center"><img src="docs/logo.png" width="128" alt="Kün uygulama simgesi: güneşin içinde runik 𐰚 harfi"></p>
+
+<h1 align="center">Kün 𐰚𐰇𐰤</h1>
 
 [English](README.md)
 

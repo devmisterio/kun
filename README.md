@@ -1,4 +1,6 @@
-# Kün 𐰚𐰇𐰤
+<p align="center"><img src="docs/logo.png" width="128" alt="Kün app icon: the runic letter 𐰚 inside a sun"></p>
+
+<h1 align="center">Kün 𐰚𐰇𐰤</h1>
 
 [Türkçe](README.tr.md)
 
